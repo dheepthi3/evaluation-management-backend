@@ -1,4 +1,7 @@
+
 package com.example.evaluation.model;
+
+import java.time.Instant;
 
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.index.Indexed;
@@ -10,7 +13,11 @@ public record User(
         String name,
         @Indexed(unique = true) String email,
         String password,
-        Role role) {
+        Role role,
+        Instant createdAt) {
 
-    public enum Role { EVALUATOR, ADMIN }
+    public enum Role {
+        EVALUATOR,
+        ADMIN
+    }
 }

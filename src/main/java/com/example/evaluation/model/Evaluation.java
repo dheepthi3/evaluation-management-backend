@@ -1,21 +1,21 @@
+
 package com.example.evaluation.model;
 
 import java.time.Instant;
+
 import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
 
-/** One assignment. Becomes final (status SUBMITTED) once the evaluator submits it. */
 @Document("evaluations")
 public record Evaluation(
         @Id String id,
-        String title,
-        String description,
+        @Indexed(unique = true, sparse = true) String assignmentId,
+        @Indexed String submissionId,
         String evaluatorId,
         Integer score,
+        Integer maxScore,
         String remarks,
-        Status status,
-        Instant createdAt,
+        String status,
         Instant submittedAt) {
-
-    public enum Status { PENDING, SUBMITTED }
 }
